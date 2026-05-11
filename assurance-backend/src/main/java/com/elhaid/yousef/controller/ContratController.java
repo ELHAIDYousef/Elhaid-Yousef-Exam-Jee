@@ -13,6 +13,7 @@ import java.util.List;
  **/
 @RestController
 @RequestMapping("/api/contrats")
+@CrossOrigin("*")
 public class ContratController {
 
     @Autowired private AssuranceService service;

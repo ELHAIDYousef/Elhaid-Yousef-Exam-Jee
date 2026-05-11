@@ -1,0 +1,87 @@
+<div class="container mt-4">
+  <div class="card shadow-sm" style="max-width: 600px; margin: auto;">
+    <div class="card-header bg-primary text-white">
+      <h5 class="mb-0">Nouveau Contrat</h5>
+    </div>
+    <div class="card-body">
+      <div class="mb-3">
+        <label class="form-label">Type de contrat</label>
+        <select class="form-select" [(ngModel)]="contrat.type">
+          <option value="AUTO">Automobile</option>
+          <option value="HAB">Habitation</option>
+          <option value="SAN">Santé</option>
+        </select>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Client ID</label>
+        <input type="number" class="form-control" [(ngModel)]="contrat.clientId" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Montant Cotisation</label>
+        <input type="number" class="form-control" [(ngModel)]="contrat.montantCotisation" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Durée (mois)</label>
+        <input type="number" class="form-control" [(ngModel)]="contrat.dureeContrat" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Taux de couverture (%)</label>
+        <input type="number" class="form-control" [(ngModel)]="contrat.tauxCouverture" />
+      </div>
+
+      <div *ngIf="contrat.type === 'AUTO'">
+        <div class="mb-3">
+          <label class="form-label">Immatriculation</label>
+          <input type="text" class="form-control" [(ngModel)]="contrat.numeroImmatriculation" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Marque</label>
+          <input type="text" class="form-control" [(ngModel)]="contrat.marque" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Modèle</label>
+          <input type="text" class="form-control" [(ngModel)]="contrat.modele" />
+        </div>
+      </div>
+
+      <div *ngIf="contrat.type === 'HAB'">
+        <div class="mb-3">
+          <label class="form-label">Type Logement</label>
+          <select class="form-select" [(ngModel)]="contrat.typeLogement">
+            <option value="APPARTEMENT">Appartement</option>
+            <option value="MAISON">Maison</option>
+            <option value="LOCAL_COMMERCIAL">Local Commercial</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Adresse</label>
+          <input type="text" class="form-control" [(ngModel)]="contrat.adresse" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Superficie (m²)</label>
+          <input type="number" class="form-control" [(ngModel)]="contrat.superficie" />
+        </div>
+      </div>
+
+      <div *ngIf="contrat.type === 'SAN'">
+        <div class="mb-3">
+          <label class="form-label">Niveau de couverture</label>
+          <select class="form-select" [(ngModel)]="contrat.niveauCouverture">
+            <option value="BASIQUE">Basique</option>
+            <option value="INTERMEDIAIRE">Intermédiaire</option>
+            <option value="PREMIUM">Premium</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Nombre de personnes couvertes</label>
+          <input type="number" class="form-control" [(ngModel)]="contrat.nombrePersonnesCouvertes" />
+        </div>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary" (click)="save()">Enregistrer</button>
+        <button class="btn btn-secondary" (click)="cancel()">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>

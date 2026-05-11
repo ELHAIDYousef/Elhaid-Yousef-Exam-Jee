@@ -12,6 +12,7 @@ import java.util.List;
  **/
 @RestController
 @RequestMapping("/api/paiements")
+@CrossOrigin("*")
 public class PaiementController {
 
     @Autowired private AssuranceService service;
